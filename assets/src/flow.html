@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:540px;padding:34px 36px;display:grid;grid-template-columns:340px 1fr;gap:26px}
+.col{display:flex;flex-direction:column;gap:16px}
+.card{padding:16px 18px}
+.t{font:600 12px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:9px;letter-spacing:.03em}
+.q{font:400 15px/1.55 Georgia,serif;color:#e4e4e4;white-space:pre-wrap;min-height:112px}
+.fold{font:400 12px/1.5 'JetBrains Mono';color:var(--haiku);word-break:break-all;min-height:96px}
+.step{font:500 12px/1.5 'JetBrains Mono';color:var(--text-tertiary);margin-top:8px}
+.paper{background:#fff;color:#222;border-radius:12px;padding:24px 28px;font:400 16px/1.7 Georgia,serif;position:relative}
+.paper h3{font:700 13px sans-serif;color:#444;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:10px}
+.paper .foot{font:11px sans-serif;color:#777;margin-top:12px;border-top:1px solid #eee;padding-top:6px}
+#hit{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 100%/0% 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:2px}
+.res{position:absolute;right:18px;top:20px;z-index:2;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:6px 10px;border-radius:6px}
+</style></head><body><div class="frame">
+<div class="col">
+  <div class="card"><div class="t">1 · QUOTE, AS COPIED FROM A PDF</div><div class="q" id="q"></div></div>
+  <div class="card" id="fc" style="opacity:0"><div class="t">2 · FOLD BOTH SIDES</div><div class="fold" id="f"></div><div class="step">lowercase · drop spaces · join hyphen+newline · fi ligature to fi</div></div>
+</div>
+<div style="position:relative;opacity:0" id="pp">
+  <div class="res" id="res" style="opacity:0">3 · found: exact</div>
+  <div class="paper"><h3>3. Vitamin D in Liver Diseases</h3>
+  Vitamin D is important in cell growth and differentiation, immune function, and cardiovascular and calcium and phosphate homeostasis. <span id="hit">Recently, the association between 25(OH)D deficiency and the progression of fibrosis in CLD was confirmed</span>, given the hepatic activation process and high prevalence of vitamin D deficiency in these diseases.
+  <div class="foot">Pop TL et al., Int J Mol Sci 2022 (PMC9503777) · License: CC BY, as reported by Europe PMC · re-typeset by paper-quote-shot</div></div>
+</div>
+</div>
+<script>
+const QUOTE="Recently, the associ-\nation between 25(OH)D defi-\nciency and the progression of ﬁbrosis in CLD was confirmed";
+const FOLD="recently,theassociationbetween25(oh)ddeficiencyandtheprogressionoffibrosisinCLDwasconfirmed".toLowerCase();
+function render(t){
+  const n=Math.min(QUOTE.length,Math.floor(Math.max(0,t-0.4)*26));
+  document.getElementById('q').textContent=QUOTE.slice(0,n)+(n<QUOTE.length?"▌":"");
+  const a=Math.min(1,Math.max(0,(t-3.4)/0.6)); document.getElementById('fc').style.opacity=a;
+  document.getElementById('f').textContent=FOLD.slice(0,Math.floor(Math.min(1,Math.max(0,(t-3.8)/1.4))*FOLD.length));
+  document.getElementById('pp').style.opacity=Math.min(1,Math.max(0,(t-5.4)/0.6));
+  const w=Math.min(1,Math.max(0,(t-6.4)/1.6)); document.getElementById('hit').style.backgroundSize=(w*100)+"% 3px";
+  document.getElementById('res').style.opacity=t>8.2?1:0;
+}
+render(0);
+</script></body></html>

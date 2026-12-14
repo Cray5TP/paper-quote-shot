@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--mark),var(--sonnet));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 84px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.q{margin-top:22px;font:400 17px/1.7 Georgia,serif;color:#d8d8d8;padding:14px 16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
+.q u{text-decoration:none;border-bottom:3px solid var(--mark);padding-bottom:1px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">paper-quote-shot · Europe PMC + local PDF</div>
+  <h1>Paste a sentence.<br>Get the paper page,<br><em>underlined</em>.</h1>
+  <p class="sub">Finds your quote in open-access full text or your own PDF, even with line-break hyphens, ligatures or a typo, and draws the mark. Plus a zoomed copy.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>exact <small>folded text</small></span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>loose <small>punctuation</small></span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>fuzzy <small>typos</small></span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" id="ey"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl">planted quotes found in the right paragraph, across 7 kinds of damage</div>
+  <div class="note" id="note"></div>
+</div>
+</div>
+<script>
+const P=D.positive, n=Object.values(P).reduce((a,r)=>a+r.n,0), ok=Object.values(P).reduce((a,r)=>a+r.right_paragraph,0);
+const N=D.negative, fn=Object.values(N).reduce((a,r)=>a+r.n,0), fm=Object.values(N).reduce((a,r)=>a+r.false_match,0);
+document.getElementById('ey').textContent=n+' planted quotes · 2 CC BY papers';
+document.getElementById('big').textContent=ok+'/'+n;
+document.getElementById('note').innerHTML='False matches: <b style="color:#efefef">'+fm+' of '+fn+'</b> wrong quotes. Match time <b style="color:#efefef">'+D.match_ms_per_quote.mean+' ms</b> per quote. Reproduce: <span class="mono" style="color:#efefef">python analysis/bench.py</span>';
+</script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+body{padding:20px;width:1360px}
+.g{display:grid;grid-template-columns:690px 600px;gap:20px;align-items:start}
+.card{padding:20px 22px;width:fit-content;min-width:100%}
+.row{display:grid;grid-template-columns:170px 1fr 66px;align-items:center;gap:12px;margin:8px 0;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:500;text-align:right}
+.track{height:18px;background:var(--surface-2);border-radius:5px;display:flex;overflow:hidden}.track i{display:block;height:100%}
+.legend{display:flex;gap:18px;font:500 12px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:6px}
+.t{font:600 13px 'JetBrains Mono';color:var(--text-primary);margin-bottom:10px}
+.k{font:500 12px 'JetBrains Mono';color:var(--text-secondary);margin-top:8px}
+.v{font:700 30px/1.1 'JetBrains Mono';letter-spacing:-.03em}.v small{font:400 13px Inter;color:var(--text-secondary);letter-spacing:0}
+</style></head><body><div class="g">
+<div class="card" id="f1"></div><div class="card" id="f2"></div>
+<div class="card" id="f3"></div><div class="card" id="f4"></div></div>
+<script>
+const C={exact:'var(--haiku)',loose:'var(--opus)',fuzzy:'var(--sonnet)'}, P=D.positive;
+let h='<div class="t">Fig. 1 · planted quotes found in the right paragraph (120 each)</div><div class="legend"><span><span class="dot" style="background:var(--haiku)"></span> exact</span><span><span class="dot" style="background:var(--opus)"></span> loose</span><span><span class="dot" style="background:var(--sonnet)"></span> fuzzy</span></div>';
+for(const [k,r] of Object.entries(P)) h+=`<div class="row"><span>${k.replaceAll('_',' ')}</span><div class="track">`+['exact','loose','fuzzy'].map(m=>`<i style="width:${r.modes[m]/r.n*100}%;background:${C[m]}"></i>`).join('')+`</div><b>${r.right_paragraph}/${r.n}</b></div>`;
+f1.innerHTML=h;
+h='<div class="t">Fig. 2 · false matches on 120 quotes NOT in the paper</div>';
+for(const [k,r] of Object.entries(D.negative)) h+=`<div class="k">${k.replaceAll('_',' ')}</div><div class="v">${r.false_match} <small>fuzzy on · ${r.false_match_nofuzzy} with --no-fuzzy</small></div>`;
+f2.innerHTML=h;
+h='<div class="t">Fig. 3 · PDF text layer, 40 quotes per kind (13 pages, 42 line-end hyphens)</div>';
+for(const [k,r] of Object.entries(D.pdf.variants)) h+=`<div class="row"><span>${k.replaceAll('_',' ')}</span><div class="track"><i style="width:${r.hit/r.n*100}%;background:#6f6f6f"></i></div><b>${r.hit}/${r.n}</b></div>`;
+h+='<div class="k">the single miss = sentence split across a page break</div>';
+f3.innerHTML=h;
+const p=D.pdf.variants.plain;
+f4.innerHTML=`<div class="t">Fig. 4 · time</div><div class="k">locate a quote (37-53 paragraphs)</div><div class="v">${D.match_ms_per_quote.mean} ms <small>mean · p95 ${D.match_ms_per_quote.p95}</small></div><div class="k">Europe PMC capture, cached (n=${D.capture_epmc_cached_s.n})</div><div class="v">${D.capture_epmc_cached_s.mean} s <small>mean · max ${D.capture_epmc_cached_s.max}</small></div><div class="k">PDF capture, plain quotes</div><div class="v">${p.mean_capture_s} s <small>mean</small></div>`;
+</script></body></html>

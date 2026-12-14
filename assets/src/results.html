@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:36px 56px}
+h2{font:700 30px/1.15 Inter;letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font:400 15px/1.4 Inter;color:var(--text-secondary);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}
+.card{padding:22px 24px}
+.row{display:grid;grid-template-columns:190px 1fr 74px;align-items:center;gap:12px;margin:9px 0;font:500 14px 'JetBrains Mono';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:500;text-align:right}
+.track{height:20px;background:var(--surface-2);border-radius:5px;display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.legend{display:flex;gap:18px;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:8px}
+.k{font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:4px}
+.v{font:700 30px/1.1 'JetBrains Mono';letter-spacing:-.03em;margin-bottom:9px}
+.v small{font:400 14px Inter;color:var(--text-secondary);letter-spacing:0}
+.title{font:600 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:10px}
+</style></head><body><div class="frame">
+<div class="eyebrow">analysis/bench.py · this PC · 2026-12-14 · quotes planted from two CC BY papers</div>
+<h2>Where the sentence is found, and by which rule</h2>
+<div class="sub">Each bar = 120 quotes (60 per paper), damaged one way. Colour = the rule that matched. Right paragraph = same paragraph the quote came from.</div>
+<div class="grid">
+ <div class="card"><div class="legend"><span><span class="dot" style="background:var(--haiku)"></span> exact</span><span><span class="dot" style="background:var(--opus)"></span> loose</span><span><span class="dot" style="background:var(--sonnet)"></span> fuzzy</span></div><div id="bars"></div></div>
+ <div class="card"><div class="title">FALSE MATCHES · quotes that are NOT in the paper</div><div id="neg"></div>
+  <div class="title" style="margin-top:16px">SPEED</div><div id="spd"></div></div>
+</div>
+</div>
+<script>
+const C={exact:'var(--haiku)',loose:'var(--opus)',fuzzy:'var(--sonnet)'};
+let h='';
+for(const [k,r] of Object.entries(D.positive)){
+  h+=`<div class="row"><span>${k.replaceAll('_',' ')}</span><div class="track">`+['exact','loose','fuzzy'].map(m=>`<i style="width:${r.modes[m]/r.n*100}%;background:${C[m]}"></i>`).join('')+`</div><b>${r.right_paragraph}/${r.n}</b></div>`;
+}
+h+='<div class="title" style="margin:16px 0 6px">PDF TEXT LAYER · 40 quotes x 4 damage kinds, 13-page PDF with 42 line-end hyphens</div>';
+for(const [k,r] of Object.entries(D.pdf.variants)) h+=`<div class="row" style="margin:6px 0"><span>${k.replaceAll('_',' ')}</span><div class="track"><i style="width:${r.hit/r.n*100}%;background:#6f6f6f"></i></div><b>${r.hit}/${r.n}</b></div>`;
+const P=D.positive;
+h+=`<div class="k" style="margin-top:12px;line-height:1.5">Grey = found, rule not tracked. Misses = the sentence is split across a page break (nothing to draw on one page).<br>Marked-span accuracy (>=90% overlap) is weaker for fuzzy hits: two typos ${P.two_typos.right_span}/${P.two_typos.n}, one word dropped ${P.one_word_dropped.right_span}/${P.one_word_dropped.n}.</div>`;
+document.getElementById('bars').innerHTML=h;
+let g='';
+for(const [k,r] of Object.entries(D.negative)) g+=`<div class="k">${k.replaceAll('_',' ')}</div><div class="v">${r.false_match} <small>of ${r.n} (${r.false_match_nofuzzy} with fuzzy off)</small></div>`;
+document.getElementById('neg').innerHTML=g;
+const p=D.pdf.variants.plain;
+document.getElementById('spd').innerHTML=`<div class="k">match, 37-53 paragraphs</div><div class="v">${D.match_ms_per_quote.mean} ms <small>p95 ${D.match_ms_per_quote.p95}</small></div><div class="k">full capture, Europe PMC (cached)</div><div class="v">${D.capture_epmc_cached_s.mean} s <small>incl. Chromium start</small></div><div class="k">full capture, PDF page</div><div class="v">${p.mean_capture_s} s <small>${p.hit}/${p.n} found (rest split across a page)</small></div>`;
+</script></body></html>

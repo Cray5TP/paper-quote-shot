@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:600px;padding:28px}
+.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}
+pre{flex:1;padding:18px 20px;font:400 12.5px/1.55 'JetBrains Mono';color:#cfcfcf;white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.p{color:var(--haiku)} .c{color:var(--text-primary)} .d{color:var(--text-tertiary)} .o{color:var(--sonnet);font-weight:700} .b{color:var(--opus);font-weight:700}
+.cur{display:inline-block;width:8px;height:16px;background:#cfcfcf;vertical-align:-3px}
+</style></head><body><div class="frame"><div class="card win">
+<div class="bar"><i></i><i></i><i></i><span>~ — bash</span></div><pre id="t"></pre></div></div>
+<script>
+const ATT="Text via Europe PMC (PMC9503777) · Pop TL, Sîrbe C, Benţa G, et al. · International journal of molecular sciences 2022 · License: CC BY (as reported by Europe PMC) · re-typeset by paper-quote-shot, not the original layout";
+const L=[
+ ["cmd","python -m paper_quote_shot epmc 36142636 \"Vitamin D is important in cell growth and differentiation, immune function\" --cache-dir tests/fixtures -o out"],
+ ["out","<span class='d'>"+ATT+"</span>\nfound (<span class='o'>exact</span>) in 3. Vitamin D in Liver Diseases: Vitamin D is important in cell growth and differentiation, immune function\nout\\pmid-36142636.png\nout\\pmid-36142636-zoom.png"],
+ ["cmd","python -m paper_quote_shot epmc 36142636 \"Vitamin D is important in cell growth and diferentiation, imune function, and cardiovascular\" --cache-dir tests/fixtures -o out --mark both"],
+ ["out","<span class='b'>warning: fuzzy match - check the marked text against your quote</span>\n<span class='d'>"+ATT+"</span>\nfound (<span class='o'>fuzzy</span>) in 3. Vitamin D in Liver Diseases: Vitamin D is important in cell growth and differentiation, immune function, and cardiovascular\nout\\pmid-36142636.png\nout\\pmid-36142636-zoom.png"],
+ ["cmd","python -m pytest -q"],
+ ["out","........................                                                 [100%]\n<span class='o'>24 passed</span> in 12.99s"],
+];
+const CPS=60, PAUSE=0.7;
+const plan=[];let t0=0.5;
+for(const [k,s] of L){ if(k=="cmd"){plan.push([k,s,t0,t0+s.length/CPS]);t0+=s.length/CPS+0.35;} else {plan.push([k,s,t0,t0]);t0+=PAUSE+ (s.split("\n").length>3?2.6:0.3);} }
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let h="",typing=false;
+  for(const [k,s,a,b] of plan){
+    if(t<a) break;
+    if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS)); h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`; if(n<s.length){typing=true;break;} h+="\n";}
+    else h+=s+"\n";
+  }
+  if(!typing) h+=`<span class='p'>$</span> `;
+  h+=`<span class="cur" style="opacity:${typing||Math.floor(t*2)%2==0?1:0}"></span>`;
+  document.getElementById('t').innerHTML=h;
+}
+render(0);
+</script></body></html>

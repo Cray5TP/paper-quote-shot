@@ -1,0 +1,160 @@
+{
+ "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD / Windows-11-10.0.26300-SP0",
+ "python": "3.12.8",
+ "sentences_per_paper": 60,
+ "papers": [
+  "36341456",
+  "36142636"
+ ],
+ "positive": {
+  "plain": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 120,
+   "right_paragraph": 120,
+   "right_span": 120,
+   "modes": {
+    "exact": 120,
+    "loose": 0,
+    "fuzzy": 0
+   }
+  },
+  "linebreaks": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 120,
+   "right_paragraph": 120,
+   "right_span": 120,
+   "modes": {
+    "exact": 119,
+    "loose": 1,
+    "fuzzy": 0
+   }
+  },
+  "hyphen_break": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 120,
+   "right_paragraph": 120,
+   "right_span": 120,
+   "modes": {
+    "exact": 120,
+    "loose": 0,
+    "fuzzy": 0
+   }
+  },
+  "ligature": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 120,
+   "right_paragraph": 120,
+   "right_span": 120,
+   "modes": {
+    "exact": 120,
+    "loose": 0,
+    "fuzzy": 0
+   }
+  },
+  "upper_and_dashes": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 120,
+   "right_paragraph": 120,
+   "right_span": 120,
+   "modes": {
+    "exact": 85,
+    "loose": 35,
+    "fuzzy": 0
+   }
+  },
+  "two_typos": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 17,
+   "right_paragraph": 120,
+   "right_span": 111,
+   "modes": {
+    "exact": 15,
+    "loose": 2,
+    "fuzzy": 103
+   }
+  },
+  "one_word_dropped": {
+   "n": 120,
+   "hit": 120,
+   "hit_nofuzzy": 0,
+   "right_paragraph": 120,
+   "right_span": 93,
+   "modes": {
+    "exact": 0,
+    "loose": 0,
+    "fuzzy": 120
+   }
+  }
+ },
+ "negative": {
+  "other_paper": {
+   "n": 120,
+   "false_match": 0,
+   "false_match_nofuzzy": 0
+  },
+  "shuffled_words": {
+   "n": 120,
+   "false_match": 0,
+   "false_match_nofuzzy": 0
+  },
+  "every_3rd_word_replaced": {
+   "n": 120,
+   "false_match": 1,
+   "false_match_nofuzzy": 0
+  }
+ },
+ "match_ms_per_quote": {
+  "mean": 10.37,
+  "p95": 21.5,
+  "paragraphs_searched": {
+   "36341456": 37,
+   "36142636": 53
+  }
+ },
+ "capture_epmc_cached_s": {
+  "n": 10,
+  "mean": 1.38,
+  "max": 1.77
+ },
+ "pdf": {
+  "pages": 13,
+  "line_end_hyphen_breaks_in_text": 42,
+  "ligature_glyphs_in_text": 0,
+  "variants": {
+   "plain": {
+    "n": 40,
+    "hit": 39,
+    "right_span": 39,
+    "miss_split_across_pages": 1,
+    "mean_capture_s": 0.1
+   },
+   "two_typos": {
+    "n": 40,
+    "hit": 39,
+    "right_span": 39,
+    "miss_split_across_pages": 1,
+    "mean_capture_s": 0.14
+   },
+   "upper_and_dashes": {
+    "n": 40,
+    "hit": 39,
+    "right_span": 39,
+    "miss_split_across_pages": 1,
+    "mean_capture_s": 0.11
+   },
+   "linebreaks": {
+    "n": 40,
+    "hit": 39,
+    "right_span": 39,
+    "miss_split_across_pages": 1,
+    "mean_capture_s": 0.21
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-quote-shot"
+version = "0.1.0"
+description = "Find a quoted sentence in a paper (Europe PMC full text or your own PDF) and screenshot it with a red underline plus a zoomed copy."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["pillow", "playwright", "pypdfium2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+paper-quote-shot = "paper_quote_shot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
