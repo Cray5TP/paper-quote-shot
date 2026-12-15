@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="A quote copied from a PDF with hyphenated line breaks is folded, found in the paper text, and underlined" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: page 1 of a PDF made from a bundled CC BY paper. Right: real `paper-quote-shot pdf` output for a sentence from it, re-typeset with a red underline. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 You quote a sentence from a paper and want a clean picture of it in context: the page, the sentence underlined, a zoomed crop, the source. Doing that by hand means screenshots and a drawing tool. Publisher pages often block automated browsers, and a sentence copied out of a PDF rarely matches the page text (line-end hyphens, `ﬁ` ligatures, curly quotes).

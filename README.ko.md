@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="PDF에서 복사해 줄 끝 하이픈이 낀 인용을 정리해 논문 글에서 찾고 밑줄을 긋는 과정" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 번들된 CC BY 논문으로 만든 PDF 1쪽, 오른쪽은 그 안의 문장으로 `paper-quote-shot pdf`를 돌린 실제 결과(다시 조판하고 빨간 밑줄)예요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 논문 문장을 인용할 때 문장이 있는 쪽, 밑줄, 확대한 그림, 출처를 깔끔하게 한 장으로 보여 주고 싶을 때가 있어요. 손으로 하면 스크린샷을 찍고 그림 도구로 밑줄을 그려야 해요. 출판사 페이지는 자동 접속을 막는 경우가 많고, PDF에서 복사한 문장은 줄 끝 하이픈·`ﬁ` 합자·둥근 따옴표 때문에 본문과 글자가 달라요.
