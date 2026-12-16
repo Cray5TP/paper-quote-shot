@@ -25,6 +25,31 @@
 
 <p align="center"><img src="assets/flow.gif" alt="A quote copied from a PDF with hyphenated line breaks is folded, found in the paper text, and underlined" width="88%"></p>
 
+## 🙋 New here?
+
+When you cite a sentence from a scientific paper in a report, slide or blog, it looks professional to show the sentence in its place, underlined, with the source. Making that picture by hand takes screenshots and a drawing tool, and a sentence copied out of a PDF often does not match the paper's text exactly (words broken by hyphens at line ends, joined letters like "ﬁ", curly quotes). `paper-quote-shot` takes the sentence and a paper (from the free Europe PMC database, or your own PDF), finds the sentence even if the copy is a bit messy, and saves a picture with a red underline plus a zoomed copy. It is for students, researchers and writers who quote papers. The headline "840 of 840" means: in a test where I damaged 840 quotes on purpose, the tool still found every one in the right paragraph.
+
+### 📖 Words used here
+
+- **CLI**: a program you run by typing a command instead of clicking.
+- **Europe PMC / PMID**: a free European database of biomedical papers; a PMID is the number that identifies one paper there.
+- **Open access / CC BY**: a paper anyone may read freely; CC BY is a licence that allows reuse if you credit the authors.
+- **Full text / abstract**: the whole paper, or only its short summary.
+- **PDF text layer**: the hidden, selectable text inside a PDF. A scanned PDF without it cannot be searched.
+- **Ligature (`ﬁ`) / soft hyphen**: two letters joined into one symbol, and an invisible hyphen the layout may insert. Both break plain text matching.
+- **Fold / NFKC**: making two texts comparable by removing such differences (joining ligatures, lower-casing, dropping spaces and hyphens).
+- **Exact / loose / fuzzy match**: exact finds the same text; loose also ignores punctuation and quote style; fuzzy tolerates typos and a missing word (it must still match at least 90% of the characters).
+- **Planted quote / mutation / damage kind**: a test sentence I deliberately damaged (a typo, a dropped word, a hyphen at a line end) to see whether the tool still finds it.
+- **False match**: the tool underlines something that is not really the quote. Here 1 in 360 happened with fuzzy matching on.
+- **`--no-fuzzy`**: a strict mode that turns fuzzy matching off.
+- **Headless Chromium / Playwright**: a web browser that runs without a window and is controlled by code; it draws the page picture.
+- **pdfium / glyph box**: a library that reads PDFs, and the rectangle around each letter, which is where the underline is drawn.
+- **Re-typeset**: the page is laid out again from text, so it does not look exactly like the journal's page.
+- **Cache**: saved copies of earlier downloads so they need not be fetched again.
+- **Exit code**: the small number a command returns when it ends; here 0 means found, 1 means not found or an error.
+- **ms / mean / seed / `difflib`**: a thousandth of a second; the average; a fixed number that makes random sampling repeatable; Python's built-in text comparison tool.
+- **pip / pytest**: Python's installer and its automatic test runner.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -77,6 +102,8 @@ Options: `--mark underline|box|both` (default underline), `--no-fuzzy` (exact an
 </table>
 
 How it was measured: `python analysis/bench.py` (raw numbers in `analysis/results.json`), Windows 11, AMD64 Family 25 (Zen 4) CPU, Python 3.12.8, Playwright 1.64.1, Pillow 13.0.0, pypdfium2 5.15.1, 2026-12-14. Sentences of 60-300 characters are sampled with a fixed seed from the two bundled CC BY papers ([CREDITS.md](CREDITS.md)); "right paragraph" means the match is in the paragraph the sentence came from. The marked span itself is weaker for fuzzy hits: with two typos 111 of 120 spans overlap the true sentence by at least 90%, with a dropped word 93 of 120. These are quotes I damaged myself, so they show the rules work, not how real users will paste.
+
+**How to read the numbers.** Found in the right paragraph: the goal is as close to 840 / 840 as possible; a miss means the tool underlined nothing or the wrong place. False matches on quotes that are not in the paper: the good value is 0, because underlining a sentence that is not there would be misleading; that is why a warning is printed on fuzzy hits and `--no-fuzzy` exists. Span overlap (111 of 120 with typos, 93 of 120 with a dropped word): this says how exactly the underline covers the true sentence; lower than the paragraph rate is expected for fuzzy hits, so glance at the picture. Time: about 10 ms to find the quote is instant; the 1.4 s of a full capture is mostly drawing the picture.
 
 ## ⚙️ How it works
 
