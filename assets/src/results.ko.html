@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:36px 56px}
+h2{font:700 30px/1.15 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font:400 15px/1.4 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}
+.card{padding:22px 24px}
+.row{display:grid;grid-template-columns:190px 1fr 74px;align-items:center;gap:12px;margin:9px 0;font:500 14px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary)}
+.row b{color:var(--text-primary);font-weight:500;text-align:right}
+.track{height:20px;background:var(--surface-2);border-radius:5px;display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.legend{display:flex;gap:18px;font:500 13px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-bottom:8px}
+.k{font:500 13px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-bottom:4px}
+.v{font:700 30px/1.1 'JetBrains Mono','Pretendard Variable','Noto Sans KR';letter-spacing:-.03em;margin-bottom:9px}
+.v small{font:400 14px Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);letter-spacing:0}
+.title{font:600 13px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-bottom:10px}
+</style><style>body{word-break:keep-all}</style></head><body><div class="frame">
+<div class="eyebrow">analysis/bench.py · 이 PC · 2026-12-14 · CC BY 논문 2편에서 뽑아 심은 인용문</div>
+<h2>문장을 어디서, 어떤 규칙으로 찾았나</h2>
+<div class="sub">막대 하나 = 인용문 120개(논문당 60개)를 한 가지 방식으로 손상한 것. 색 = 일치한 규칙. 올바른 문단 = 인용문을 뽑은 바로 그 문단.</div>
+<div class="grid">
+ <div class="card"><div class="legend"><span><span class="dot" style="background:var(--haiku)"></span> 정확</span><span><span class="dot" style="background:var(--opus)"></span> 느슨</span><span><span class="dot" style="background:var(--sonnet)"></span> 퍼지</span></div><div id="bars"></div></div>
+ <div class="card"><div class="title">오탐 · 논문에 없는 인용문</div><div id="neg"></div>
+  <div class="title" style="margin-top:16px">속도</div><div id="spd"></div></div>
+</div>
+</div>
+<script>
+const C={exact:'var(--haiku)',loose:'var(--opus)',fuzzy:'var(--sonnet)'};
+let h='';
+for(const [k,r] of Object.entries(D.positive)){
+  h+=`<div class="row"><span>${k.replaceAll('_',' ')}</span><div class="track">`+['exact','loose','fuzzy'].map(m=>`<i style="width:${r.modes[m]/r.n*100}%;background:${C[m]}"></i>`).join('')+`</div><b>${r.right_paragraph}/${r.n}</b></div>`;
+}
+h+='<div class="title" style="margin:16px 0 6px">PDF 텍스트 레이어 · 인용문 40개 x 손상 4종, 줄 끝 하이픈 42개가 든 13쪽 PDF</div>';
+for(const [k,r] of Object.entries(D.pdf.variants)) h+=`<div class="row" style="margin:6px 0"><span>${k.replaceAll('_',' ')}</span><div class="track"><i style="width:${r.hit/r.n*100}%;background:#6f6f6f"></i></div><b>${r.hit}/${r.n}</b></div>`;
+const P=D.positive;
+h+=`<div class="k" style="margin-top:12px;line-height:1.5">회색 = 찾음(규칙은 기록 안 함). 놓친 것 = 문장이 쪽 경계에 걸쳐 있어요(한 쪽에는 그릴 곳이 없어요).<br>표시 구간 정확도(겹침 90% 이상)는 퍼지 일치에서 더 낮아요: 오타 2개 ${P.two_typos.right_span}/${P.two_typos.n}, 단어 하나 빠짐 ${P.one_word_dropped.right_span}/${P.one_word_dropped.n}.</div>`;
+document.getElementById('bars').innerHTML=h;
+let g='';
+for(const [k,r] of Object.entries(D.negative)) g+=`<div class="k">${k.replaceAll('_',' ')}</div><div class="v">${r.false_match} <small>/ ${r.n} (퍼지 끄면 ${r.false_match_nofuzzy})</small></div>`;
+document.getElementById('neg').innerHTML=g;
+const p=D.pdf.variants.plain;
+document.getElementById('spd').innerHTML=`<div class="k">일치 찾기, 문단 37~53개</div><div class="v">${D.match_ms_per_quote.mean} ms <small>p95 ${D.match_ms_per_quote.p95}</small></div><div class="k">전체 캡처, Europe PMC (캐시)</div><div class="v">${D.capture_epmc_cached_s.mean} s <small>Chromium 시작 포함</small></div><div class="k">전체 캡처, PDF 페이지</div><div class="v">${p.mean_capture_s} s <small>${p.hit}/${p.n} 찾음 (나머지는 쪽 경계에 걸림)</small></div>`;
+</script></body></html>

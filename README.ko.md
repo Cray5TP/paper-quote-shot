@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="문장을 붙여 넣으면 논문 화면에 밑줄을 그려 줘요. 심어 둔 인용 840개 중 840개를 맞는 문단에서 찾았어요(측정값)." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="문장을 붙여 넣으면 논문 화면에 밑줄을 그려 줘요. 심어 둔 인용 840개 중 840개를 맞는 문단에서 찾았어요(측정값)." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇬🇧 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="훼손 종류별 적중률, 오탐, 속도" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="훼손 종류별 적중률, 오탐, 속도" width="100%"></p>
 
 <p align="center"><img src="assets/flow.gif" alt="PDF에서 복사해 줄 끝 하이픈이 낀 인용을 정리해 논문 글에서 찾고 밑줄을 긋는 과정" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 번들된 CC BY 논문으로 만든 PDF 1쪽, 오른쪽은 그 안의 문장으로 `paper-quote-shot pdf`를 돌린 실제 결과(다시 조판하고 빨간 밑줄)예요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -67,12 +67,12 @@ paper-quote-shot pdf my-paper.pdf "찾을 문장" -o out --mark both
 
 <table align="center">
 <tr>
-<td align="center" width="50%"><img src="assets/fig1.png" alt="그림 1 훼손 종류별 적중률"><br><sub><b>그림 1</b> 종류마다 120문장(논문당 60). 840개 모두 맞는 문단에서 찾았고, 617개는 정확·느슨 규칙, 223개는 퍼지로 찾았어요.</sub></td>
-<td align="center" width="50%"><img src="assets/fig2.png" alt="그림 2 오탐"><br><sub><b>그림 2</b> 논문에 없는 문장 360개: 퍼지를 켜면 1개 잘못 찾았고, <code>--no-fuzzy</code>에서는 0개예요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig1.ko.png" alt="그림 1 훼손 종류별 적중률"><br><sub><b>그림 1</b> 종류마다 120문장(논문당 60). 840개 모두 맞는 문단에서 찾았고, 617개는 정확·느슨 규칙, 223개는 퍼지로 찾았어요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig2.ko.png" alt="그림 2 오탐"><br><sub><b>그림 2</b> 논문에 없는 문장 360개: 퍼지를 켜면 1개 잘못 찾았고, <code>--no-fuzzy</code>에서는 0개예요.</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/fig3.png" alt="그림 3 PDF 적중률"><br><sub><b>그림 3</b> 논문 글로 만든 13쪽 PDF: 훼손 종류마다 39/40. 못 찾은 1개는 쪽이 넘어가며 갈라진 문장이에요.</sub></td>
-<td align="center"><img src="assets/fig4.png" alt="그림 4 시간"><br><sub><b>그림 4</b> 문장 찾기는 평균 10.4 ms, 캡처 한 번은 Europe PMC(캐시) 1.4초, PDF 0.1초예요.</sub></td>
+<td align="center"><img src="assets/fig3.ko.png" alt="그림 3 PDF 적중률"><br><sub><b>그림 3</b> 논문 글로 만든 13쪽 PDF: 훼손 종류마다 39/40. 못 찾은 1개는 쪽이 넘어가며 갈라진 문장이에요.</sub></td>
+<td align="center"><img src="assets/fig4.ko.png" alt="그림 4 시간"><br><sub><b>그림 4</b> 문장 찾기는 평균 10.4 ms, 캡처 한 번은 Europe PMC(캐시) 1.4초, PDF 0.1초예요.</sub></td>
 </tr>
 </table>
 

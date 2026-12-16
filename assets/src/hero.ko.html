@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.015em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--mark),var(--sonnet));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 84px/1 'JetBrains Mono','Pretendard Variable','Noto Sans KR';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter,'Pretendard Variable','Noto Sans KR'}
+.stat .note{font:400 14px/1.5 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-top:14px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.q{margin-top:22px;font:400 17px/1.7 Georgia,serif;color:#d8d8d8;padding:14px 16px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
+.q u{text-decoration:none;border-bottom:3px solid var(--mark);padding-bottom:1px}
+</style><style>body{word-break:keep-all}</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">paper-quote-shot · Europe PMC + local PDF</div>
+  <h1>문장을 붙여넣으면<br>논문 페이지에<br><em>밑줄</em>을 그어 줘요.</h1>
+  <p class="sub">공개 전문이나 내 PDF에서 인용문을 찾아 표시해요. 줄바꿈 하이픈, 합자, 오타가 있어도 돼요. 확대본도 함께 줘요.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>정확 <small>접은 텍스트</small></span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>느슨 <small>문장부호</small></span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>퍼지 <small>오타</small></span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" id="ey"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl">심어 둔 인용문 중 올바른 문단에서 찾은 수, 손상 7종 전체</div>
+  <div class="note" id="note"></div>
+</div>
+</div>
+<script>
+const P=D.positive, n=Object.values(P).reduce((a,r)=>a+r.n,0), ok=Object.values(P).reduce((a,r)=>a+r.right_paragraph,0);
+const N=D.negative, fn=Object.values(N).reduce((a,r)=>a+r.n,0), fm=Object.values(N).reduce((a,r)=>a+r.false_match,0);
+document.getElementById('ey').textContent=n+' 심어 둔 인용문 · CC BY 논문 2편';
+document.getElementById('big').textContent=ok+'/'+n;
+document.getElementById('note').innerHTML='오탐: <b style="color:#efefef">'+fm+' / '+fn+'</b> 틀린 인용문. 찾는 시간 <b style="color:#efefef">'+D.match_ms_per_quote.mean+' ms</b> / 인용문. 재현: <span class="mono" style="color:#efefef">python analysis/bench.py</span>';
+</script></body></html>
